@@ -1,0 +1,37 @@
+const TodoList = require('../original/todo.js');
+const results = [];
+function check(name, actual, expected) {
+    const passed = JSON.stringify(actual) === JSON.stringify(expected);
+    results.push(passed);
+    console.log(`${name}: ${passed ? 'PASS' : 'FAIL'} (actual=${JSON.stringify(actual)}, expected=${JSON.stringify(expected)})`);
+}
+let t = new TodoList();
+check('R1 add first', t.add(' Math homework '), 1);
+check('R1 add second', t.add('Read chapter 3'), 2);
+check('R2 view order and status', t.view().map(x => [x.id, x.title, x.completed]), [[1, 'Math homework', false], [2, 'Read chapter 3', false]]);
+check('R3 complete', t.complete(1), true);
+check('R3 repeated completion', t.complete(1), true);
+check('R3 status after completion', t.view()[0].completed, true);
+check('R1 blank title', t.add('   '), null);
+check('R1 duplicate title', t.add('Math homework'), null);
+check('R1 number title', t.add(42), null);
+check('R4 missing removal', t.remove(99), false);
+check('R3 missing completion', t.complete(99), false);
+check('R3 string ID', t.complete('1'), false);
+check('R3 fractional ID', t.complete(1.5), false);
+check('R2 unchanged after rejected operations', t.view().length, 2);
+const copy = t.view();
+copy[0].title = 'changed';
+copy.length = 0;
+check('R5 view isolation', t.view()[0].title, 'Math homework');
+check('R4 remove existing', t.remove(2), true);
+check('R4 removed task missing', t.view().map(x => x.id), [1]);
+check('R1 no ID reuse', t.add('Essay'), 3);
+t = new TodoList();
+t.add('Test');
+check('R3 boolean ID rejected', t.complete(true), false);
+check('R3 boolean ID leaves state unchanged', t.view()[0].completed, false);
+check('R4 boolean removal rejected', t.remove(true), false);
+check('R4 boolean removal leaves task', t.view().length, 1);
+console.log(`Summary: ${results.filter(Boolean).length}/${results.length} checks passed`);
+process.exitCode = results.every(Boolean) ? 0 : 1;

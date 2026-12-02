@@ -1,0 +1,8 @@
+Python: isinstance(True, int) = True
+Python: True == 1 = True
+Python any result: True
+Python values inspected: [1, 2]
+JavaScript: Number.isInteger(true) = false
+JavaScript: true === 1 = false
+JavaScript some result: true
+JavaScript values inspected: [1,2]
