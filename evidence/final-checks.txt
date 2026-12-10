@@ -1,0 +1,110 @@
+$ /home/codespace/.python/current/bin/python3 --version
+Python 3.14.2
+Exit code: 0
+$ node --version
+v24.22.2
+Exit code: 0
+$ /home/codespace/.python/current/bin/python3 original/todo.py
+[{'id': 1, 'title': 'Math homework', 'completed': True}, {'id': 2, 'title': 'Read chapter 3', 'completed': False}]
+Exit code: 0
+$ node original/todo.js
+[
+  { id: 1, title: 'Math homework', completed: true },
+  { id: 2, title: 'Read chapter 3', completed: false }
+]
+Exit code: 0
+$ /home/codespace/.python/current/bin/python3 tests/check_python.py
+R1 add first: PASS (actual=1, expected=1)
+R1 add second: PASS (actual=2, expected=2)
+R2 view order and status: PASS (actual=[(1, 'Math homework', False), (2, 'Read chapter 3', False)], expected=[(1, 'Math homework', False), (2, 'Read chapter 3', False)])
+R3 complete: PASS (actual=True, expected=True)
+R3 repeated completion: PASS (actual=True, expected=True)
+R3 status after completion: PASS (actual=True, expected=True)
+R1 blank title: PASS (actual=None, expected=None)
+R1 duplicate title: PASS (actual=None, expected=None)
+R1 number title: PASS (actual=None, expected=None)
+R4 missing removal: PASS (actual=False, expected=False)
+R3 missing completion: PASS (actual=False, expected=False)
+R3 string ID: PASS (actual=False, expected=False)
+R3 fractional ID: PASS (actual=False, expected=False)
+R2 unchanged after rejected operations: PASS (actual=2, expected=2)
+R5 view isolation: PASS (actual='Math homework', expected='Math homework')
+R4 remove existing: PASS (actual=True, expected=True)
+R4 removed task missing: PASS (actual=[1], expected=[1])
+R1 no ID reuse: PASS (actual=3, expected=3)
+R3 boolean ID rejected: FAIL (actual=True, expected=False)
+R3 boolean ID leaves state unchanged: FAIL (actual=True, expected=False)
+R4 boolean removal rejected: FAIL (actual=True, expected=False)
+R4 boolean removal leaves task: FAIL (actual=0, expected=1)
+Summary: 18/22 checks passed
+Exit code: 1
+$ node tests/check_javascript.js
+R1 add first: PASS (actual=1, expected=1)
+R1 add second: PASS (actual=2, expected=2)
+R2 view order and status: PASS (actual=[[1,"Math homework",false],[2,"Read chapter 3",false]], expected=[[1,"Math homework",false],[2,"Read chapter 3",false]])
+R3 complete: PASS (actual=true, expected=true)
+R3 repeated completion: PASS (actual=true, expected=true)
+R3 status after completion: PASS (actual=true, expected=true)
+R1 blank title: PASS (actual=null, expected=null)
+R1 duplicate title: PASS (actual=null, expected=null)
+R1 number title: PASS (actual=null, expected=null)
+R4 missing removal: PASS (actual=false, expected=false)
+R3 missing completion: PASS (actual=false, expected=false)
+R3 string ID: PASS (actual=false, expected=false)
+R3 fractional ID: PASS (actual=false, expected=false)
+R2 unchanged after rejected operations: PASS (actual=2, expected=2)
+R5 view isolation: PASS (actual="Math homework", expected="Math homework")
+R4 remove existing: PASS (actual=true, expected=true)
+R4 removed task missing: PASS (actual=[1], expected=[1])
+R1 no ID reuse: PASS (actual=3, expected=3)
+R3 boolean ID rejected: PASS (actual=false, expected=false)
+R3 boolean ID leaves state unchanged: PASS (actual=false, expected=false)
+R4 boolean removal rejected: PASS (actual=false, expected=false)
+R4 boolean removal leaves task: PASS (actual=1, expected=1)
+Summary: 22/22 checks passed
+Exit code: 0
+$ /home/codespace/.python/current/bin/python3 tests/evaluation.py
+Python: isinstance(True, int) = True
+Python: True == 1 = True
+Python any result: True
+Python values inspected: [1, 2]
+Exit code: 0
+$ node tests/evaluation.js
+JavaScript: Number.isInteger(true) = false
+JavaScript: true === 1 = false
+JavaScript some result: true
+JavaScript values inspected: [1,2]
+Exit code: 0
+Python original sequence: PASS; 100 additions, 80 remaining, 40 completed, last ID 100
+JavaScript original sequence: PASS; 100 additions, 80 remaining, 40 completed, last ID 100
+JavaScript harness probe: JSON.stringify(NaN) === JSON.stringify(null) = true
+JavaScript integral numeric literal: Number.isInteger(1.0) = true
+Python harness probe: 1 == True = True
+Python integral float: isinstance(1.0, int) = False
+Python revised sequence: PASS; 100 additions, 80 remaining, 40 completed, last ID 100
+Revised Python: same original 22 checks (in-memory only)
+R1 add first: PASS (actual=1, expected=1)
+R1 add second: PASS (actual=2, expected=2)
+R2 view order and status: PASS (actual=[(1, 'Math homework', False), (2, 'Read chapter 3', False)], expected=[(1, 'Math homework', False), (2, 'Read chapter 3', False)])
+R3 complete: PASS (actual=True, expected=True)
+R3 repeated completion: PASS (actual=True, expected=True)
+R3 status after completion: PASS (actual=True, expected=True)
+R1 blank title: PASS (actual=None, expected=None)
+R1 duplicate title: PASS (actual=None, expected=None)
+R1 number title: PASS (actual=None, expected=None)
+R4 missing removal: PASS (actual=False, expected=False)
+R3 missing completion: PASS (actual=False, expected=False)
+R3 string ID: PASS (actual=False, expected=False)
+R3 fractional ID: PASS (actual=False, expected=False)
+R2 unchanged after rejected operations: PASS (actual=2, expected=2)
+R5 view isolation: PASS (actual='Math homework', expected='Math homework')
+R4 remove existing: PASS (actual=True, expected=True)
+R4 removed task missing: PASS (actual=[1], expected=[1])
+R1 no ID reuse: PASS (actual=3, expected=3)
+R3 boolean ID rejected: PASS (actual=False, expected=False)
+R3 boolean ID leaves state unchanged: PASS (actual=False, expected=False)
+R4 boolean removal rejected: PASS (actual=False, expected=False)
+R4 boolean removal leaves task: PASS (actual=1, expected=1)
+Summary: 22/22 checks passed
+Exit code: 0
+Revised Python strict Boolean return/state checks: 4/4 passed
